@@ -154,6 +154,35 @@ python3 scripts/validate_submission_artifacts.py
 python3 -m pytest -q
 ```
 
+## Prespecified Tree-sitter and BCCC pivot — 7 December 2026
+
+The primary frozen protocol is
+`docs/SCAFE_TREE_SITTER_PRIMARY_FROZEN_20261207.md`. The BCCC addendum and the
+documented long-form schema correction are in
+`docs/SCAFE_TREE_SITTER_PIVOT_PROTOCOL_20261207.md`.
+
+```bash
+python3 scripts/run_tree_sitter_pivot.py \
+  --workers 8 --bootstrap-repetitions 2000 \
+  --output-dir data/derived/tree_sitter_pivot
+
+python3 scripts/run_bccc_external_transfer.py \
+  --workers 8 --reuse-features
+
+python3 scripts/analyze_tree_sitter_clean_sensitivity.py
+
+python3 -m pytest -q \
+  tests/test_tree_sitter_structural.py tests/test_bccc.py
+```
+
+The BCCC runner reads only `ID` and the twelve label columns from the supplied
+CSV and recomputes every predictor from source. Vulnerability-named archive
+paths, supplied feature columns, parser diagnostics, and source text are absent
+from model matrices and exported feature caches. The invalidated pre-aggregation
+run is retained under
+`data/derived/tree_sitter_pivot/bccc_external_invalidated_preaggregation_20261207/`.
+It is audit evidence only and must not be reported as a result.
+
 
 ## Fixed-score paired nuisance diagnostic — 17 November 2026
 

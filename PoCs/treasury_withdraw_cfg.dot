@@ -1,0 +1,7 @@
+digraph solidity_cfg {
+  rankdir=TB;
+  node [fontname=Helvetica];
+  n0 [shape=oval, label="ENTRY"];
+  n1 [shape=oval, label="EXIT"];
+  n0 -> n1;
+}
